@@ -1,4 +1,4 @@
-# AVS Blooms
+# AVS Exports
 
 Sitio de presentación de flores y follajes chilenos para exportación.
 
