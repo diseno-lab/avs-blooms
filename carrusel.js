@@ -56,7 +56,10 @@ function select(number, announce = true) {
     choices[i].setAttribute('aria-pressed', String(i === index))
   }
   paint()
-  if (announce) status.textContent = `${choices[index].textContent}, ${index + 1} de ${count}`
+  if (announce) {
+    const separator = document.documentElement.lang === 'en' ? 'of' : 'de'
+    status.textContent = `${choices[index].textContent}, ${index + 1} ${separator} ${count}`
+  }
 }
 
 function moveBy(step) {

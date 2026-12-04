@@ -38,6 +38,23 @@ figure, p, h1, h2, h3 { margin: 0; }
 }
 .site-header nav a { padding-block: .7rem; }
 .site-header nav a:hover, .back-top:hover { text-decoration: underline; text-underline-offset: .42em; }
+.language-picker {
+  display: inline-flex; align-items: center; flex: none; gap: .08rem;
+  padding-inline-start: clamp(.25rem, 1vw, .75rem); border-inline-start: 1px solid currentColor;
+  font-size: .68rem; font-weight: 600; letter-spacing: .08em;
+}
+.language-picker [aria-current], .site-header .language-picker a {
+  display: inline-grid; place-items: center; min-height: 44px; min-width: 32px;
+  padding: 0 .19rem; font-size: inherit; letter-spacing: inherit;
+}
+.language-picker [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 500px) {
+  .site-header .language-picker { margin-inline-start: -.1rem; }
+  .site-header nav:has(.language-picker) { gap: clamp(.2rem, 1.3vw, .55rem); }
+  .site-header .brand { width: clamp(48px, 15vw, 68px); }
+  .language-picker { padding-inline-start: .16rem; font-size: .61rem; }
+  .language-picker [aria-current], .site-header .language-picker a { min-width: 24px; }
+}
 
 .journey { position: relative; isolation: isolate; background: var(--deep); color: var(--ivory); }
 .journey-film { display: none; }
